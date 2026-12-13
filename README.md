@@ -1,6 +1,7 @@
-# GitHub Chrome Extension
+# RepoLines - Lines of Code for GitHub
 
-Browser extension (Manifest V3) that enhances the GitHub web UI.
+Browser extension (Manifest V3) that shows lines of code per language in the
+GitHub repository sidebar.
 Built with [WXT](https://wxt.dev) + TypeScript. Runs in Chrome, Edge, Brave,
 Opera, Vivaldi (same Chromium build) and Firefox 140+ (separate build).
 
@@ -79,6 +80,13 @@ Manual loading:
 the sources zip there. The add-on ID is set in `wxt.config.ts`
 (`browser_specific_settings.gecko.id`) and must never change after the first upload.
 
+### Store listings
+
+- Listing texts (English and Hungarian), categories, permission justifications and
+  screenshot guidance: [`docs/store-listing.md`](docs/store-listing.md)
+- Privacy policy: [`PRIVACY.md`](PRIVACY.md) (must be reachable at a public URL)
+- Store logo, promo tiles and the three icon designs: [`store-assets/`](store-assets/README.md)
+
 ## Scripts
 
 | Command                 | What it does                                   |
@@ -98,6 +106,8 @@ the sources zip there. The add-on ID is set in `wxt.config.ts`
 entrypoints/        WXT entrypoints (background, github.content, popup, options)
 src/content/        DOM code for the sidebar panel
 src/lib/            Shared logic: tar stream reader, line counter, languages, GitHub API
-public/icon/        Extension icons
+public/icon/        Extension icons (variant C)
+store-assets/       Store logo, promo tiles, icon variants and their generator scripts
+docs/               Store listing texts
 tests/              Unit tests
 ```

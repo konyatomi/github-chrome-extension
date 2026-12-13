@@ -1,0 +1,81 @@
+/* Uses GitHub's own CSS variables so the panel follows light/dark themes. */
+[data-ghx-loc] .ghx-loc-total {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+[data-ghx-loc] .ghx-loc-bar {
+  display: flex;
+  height: 8px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: var(--bgColor-neutral-muted, #afb8c133);
+}
+
+[data-ghx-loc] .ghx-loc-bar > span {
+  min-width: 2px;
+  outline: 2px solid var(--bgColor-default, transparent);
+}
+
+[data-ghx-loc] .ghx-loc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+
+[data-ghx-loc] .ghx-loc-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+}
+
+[data-ghx-loc] .ghx-loc-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+[data-ghx-loc] .ghx-loc-name {
+  font-weight: 600;
+  color: var(--fgColor-default, inherit);
+}
+
+[data-ghx-loc] .ghx-loc-lines {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-ghx-loc] .ghx-loc-pct {
+  width: 48px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--fgColor-muted, #656d76);
+}
+
+[data-ghx-loc] .ghx-loc-muted {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: var(--fgColor-muted, #656d76);
+}
+
+[data-ghx-loc] .ghx-loc-footer {
+  margin-top: 8px;
+}
+
+[data-ghx-loc] .ghx-loc-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: var(--fgColor-accent, #0969da);
+  cursor: pointer;
+}
+
+[data-ghx-loc] .ghx-loc-link:hover {
+  text-decoration: underline;
+}

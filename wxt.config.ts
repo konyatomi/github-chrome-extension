@@ -5,8 +5,10 @@ import { HOST_ORIGINS } from './src/lib/permissions';
 export default defineConfig({
   srcDir: '.',
   manifest: ({ browser }) => ({
-    name: 'GitHub Extension',
-    description: 'Shows lines of code per language in the GitHub repository sidebar',
+    name: 'RepoLines - Lines of Code for GitHub',
+    short_name: 'RepoLines',
+    description:
+      'Shows lines of code per language in the GitHub repository sidebar. Works with public and private repositories.',
     permissions: ['storage'],
     host_permissions: HOST_ORIGINS,
     ...(browser === 'firefox' && {

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="manifest.open_in_tab" content="true" />
+    <title>GitHub Extension – Settings</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>GitHub Extension settings</h1>
+
+      <section>
+        <h2>GitHub token</h2>
+        <p>
+          Needed for <strong>private repositories</strong> and to raise the API limit
+          from 60 to 5,000 requests per hour. Create a
+          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a>
+          with <em>Repository permissions → Contents: Read-only</em> for the repositories you want to count.
+        </p>
+        <p class="muted">The token is stored only on this computer (chrome.storage.local) and sent only to api.github.com.</p>
+
+        <form id="token-form">
+          <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" />
+          <button type="submit">Save &amp; test</button>
+          <button type="button" id="remove">Remove</button>
+        </form>
+        <p id="token-status" class="muted" role="status"></p>
+      </section>
+
+      <section>
+        <h2>Cache</h2>
+        <p class="muted">Results are cached per commit, so a repository is only downloaded again after new commits.</p>
+        <button type="button" id="clear-cache">Clear cached results</button>
+        <p id="cache-status" class="muted" role="status"></p>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

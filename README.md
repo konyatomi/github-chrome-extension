@@ -1,7 +1,22 @@
 # GitHub Chrome Extension
 
-Chrome extension (Manifest V3) that enhances the GitHub web UI.
-Built with [WXT](https://wxt.dev) + TypeScript.
+Browser extension (Manifest V3) that enhances the GitHub web UI.
+Built with [WXT](https://wxt.dev) + TypeScript. Runs in Chrome, Edge, Brave,
+Opera, Vivaldi (same Chromium build) and Firefox 140+ (separate build).
+
+## Supported browsers
+
+| Browser                              | Build                          | Store                                   |
+| ------------------------------------ | ------------------------------ | --------------------------------------- |
+| Chrome, Brave, Vivaldi               | `npm run zip`                  | Chrome Web Store                        |
+| Edge                                 | `npm run zip` (same zip)       | Microsoft Edge Add-ons                  |
+| Opera                                | `npm run zip` (same zip)       | Opera Add-ons (or Chrome Web Store)     |
+| Firefox 140+ (Android 142+)          | `npm run zip:firefox`          | addons.mozilla.org (AMO)                |
+
+Extension APIs go through `browser` from `wxt/browser`, which maps to
+`chrome.*` in Chromium and to the native `browser.*` in Firefox. In Firefox the
+background runs as an event page instead of a service worker; WXT generates the
+right manifest for each browser.
 
 ## Features
 
@@ -26,33 +41,56 @@ Open the extension's **Settings** (popup → Settings) and paste a
 [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new)
 with *Repository permissions → Contents: Read-only* for the repositories you
 want to count. Without a token only public repositories work (60 API requests/hour).
-The token is stored in `chrome.storage.local` on this computer only.
+The token is stored in the extension's local storage on this computer only.
+
+### Site access (Firefox)
+
+Firefox lets users decline or later turn off an extension's site access
+(`about:addons` → extension → *Permissions*). Without it the panel cannot appear.
+The popup then says so, and the **Settings** page shows an
+*Allow access to GitHub* button that asks for it again.
 
 ## Requirements
 
 - Node.js 22+
 - npm 10+
-- Google Chrome
+- Google Chrome (or another Chromium browser) and/or Firefox 140+
 
 ## Development
 
 ```bash
 npm install
 npm run dev          # opens Chrome with the extension loaded, hot reload
+npm run dev:firefox  # same in Firefox
 ```
 
-Manual loading: `npm run build`, then in `chrome://extensions` enable
-*Developer mode* → *Load unpacked* → select `.output/chrome-mv3`.
+Manual loading:
+
+- **Chromium:** `npm run build`, then in `chrome://extensions` enable
+  *Developer mode* → *Load unpacked* → select `.output/chrome-mv3`.
+- **Firefox:** `npm run build:firefox`, then in `about:debugging#/runtime/this-firefox`
+  → *Load Temporary Add-on…* → select `.output/firefox-mv3/manifest.json`
+  (removed when Firefox restarts).
+
+### Publishing to Firefox (AMO)
+
+`npm run zip:firefox` creates two files in `.output/`: the extension zip and a
+`*-sources.zip`. AMO asks for the source code because the code is bundled; upload
+the sources zip there. The add-on ID is set in `wxt.config.ts`
+(`browser_specific_settings.gecko.id`) and must never change after the first upload.
 
 ## Scripts
 
-| Command             | What it does                              |
-| ------------------- | ----------------------------------------- |
-| `npm run dev`       | Dev mode with hot reload                  |
-| `npm run build`     | Production build → `.output/chrome-mv3`   |
-| `npm run zip`       | Zip for Chrome Web Store upload           |
-| `npm run typecheck` | TypeScript check                          |
-| `npm test`          | Unit tests (Vitest)                       |
+| Command                 | What it does                                   |
+| ----------------------- | ---------------------------------------------- |
+| `npm run dev`           | Dev mode with hot reload (Chrome)              |
+| `npm run dev:firefox`   | Dev mode with hot reload (Firefox)             |
+| `npm run build`         | Production build → `.output/chrome-mv3`        |
+| `npm run build:firefox` | Production build → `.output/firefox-mv3`       |
+| `npm run zip`           | Zip for Chrome Web Store / Edge / Opera        |
+| `npm run zip:firefox`   | Zip + sources zip for addons.mozilla.org       |
+| `npm run typecheck`     | TypeScript check                               |
+| `npm test`              | Unit tests (Vitest)                            |
 
 ## Project layout
 

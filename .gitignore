@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# WXT build output
+.output/
+.wxt/
+stats.html
+*.zip
+
+# Logs, OS, editor
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Local env / secrets
+.env
+.env.*
+!.env.example
+
+# Claude Code local settings (personal)
+.claude/settings.local.json

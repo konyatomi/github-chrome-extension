@@ -28,7 +28,7 @@ describe('parseGitHubUrl', () => {
   });
 });
 
-describe('parseGitHubUrl – tree pages', () => {
+describe('parseGitHubUrl: tree pages', () => {
   it('extracts the ref, including slashes', () => {
     expect(parseGitHubUrl('https://github.com/octo/hello/tree/feature/login')).toEqual({
       type: 'tree', owner: 'octo', repo: 'hello', ref: 'feature/login',

@@ -1,4 +1,5 @@
 import './style.css';
+import { browser, type Browser } from 'wxt/browser';
 import { createPanel, PANEL_ATTR, renderPanel, type PanelState } from '@/src/content/loc-panel';
 import { findAboutSection, headingModel, sectionClassName } from '@/src/content/sidebar';
 import { parseGitHubUrl } from '@/src/lib/github-page';
@@ -11,18 +12,18 @@ export default defineContentScript({
     let target: { owner: string; repo: string; ref?: string } | null = null;
     let state: PanelState = { kind: 'loading' };
     let panel: HTMLElement | null = null;
-    let port: chrome.runtime.Port | null = null;
+    let port: Browser.runtime.Port | null = null;
 
     const actions = {
       recount: () => startCount(true),
       countAnyway: () => startCount(true),
-      openSettings: () => void chrome.runtime.sendMessage({ type: 'open-options' }),
+      openSettings: () => void browser.runtime.sendMessage({ type: 'open-options' }),
     };
 
     function startCount(force = false) {
       if (!target) return;
       port?.disconnect();
-      port = chrome.runtime.connect({ name: LOC_PORT });
+      port = browser.runtime.connect({ name: LOC_PORT });
       const current = port;
       setState({ kind: 'loading' });
 

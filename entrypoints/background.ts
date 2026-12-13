@@ -1,21 +1,22 @@
+import { browser } from 'wxt/browser';
 import { countRepository } from '@/src/lib/count-repo';
 import { GitHubApiError } from '@/src/lib/github-api';
 import { LOC_PORT, type CountRequest, type CountResponse, type RuntimeMessage } from '@/src/lib/messages';
 import { getToken } from '@/src/lib/settings';
 
 export default defineBackground(() => {
-  chrome.runtime.onInstalled.addListener(({ reason }) => {
+  browser.runtime.onInstalled.addListener(({ reason }) => {
     console.log('[github-ext] installed:', reason);
   });
 
-  chrome.runtime.onMessage.addListener((message: RuntimeMessage) => {
-    if (message?.type === 'open-options') void chrome.runtime.openOptionsPage();
+  browser.runtime.onMessage.addListener((message: RuntimeMessage) => {
+    if (message?.type === 'open-options') void browser.runtime.openOptionsPage();
     return false;
   });
 
   // Line counting runs over a long-lived port: progress messages keep the
   // service worker alive while a large tarball is downloading.
-  chrome.runtime.onConnect.addListener((port) => {
+  browser.runtime.onConnect.addListener((port) => {
     if (port.name !== LOC_PORT) return;
     let open = true;
     port.onDisconnect.addListener(() => (open = false));

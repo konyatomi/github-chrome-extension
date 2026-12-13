@@ -1,23 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { fakeBrowser } from 'wxt/testing/fake-browser';
 import { countRepository } from '@/src/lib/count-repo';
 import { buildTar } from './helpers/tar';
-
-/** Minimal in-memory chrome.storage.local. */
-function fakeChrome() {
-  const data: Record<string, unknown> = {};
-  return {
-    storage: {
-      local: {
-        get: async (key: string | null) =>
-          key === null ? { ...data } : key in data ? { [key]: data[key] } : {},
-        set: async (items: Record<string, unknown>) => void Object.assign(data, items),
-        remove: async (keys: string | string[]) => {
-          for (const k of [keys].flat()) delete data[k];
-        },
-      },
-    },
-  };
-}
 
 const SHA = 'a'.repeat(40);
 const tar = buildTar([
@@ -40,7 +24,8 @@ function mockFetch({ status = 200, sizeKb = 10 } = {}) {
 }
 
 describe('countRepository', () => {
-  beforeEach(() => vi.stubGlobal('chrome', fakeChrome()));
+  // WxtVitest swaps `wxt/browser` for an in-memory fake; reset its storage per test.
+  beforeEach(() => fakeBrowser.reset());
   afterEach(() => vi.unstubAllGlobals());
 
   it('downloads, counts and caches', async () => {

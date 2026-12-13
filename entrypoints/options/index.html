@@ -11,6 +11,17 @@
     <main>
       <h1>GitHub Extension settings</h1>
 
+      <section id="access" class="warning" hidden>
+        <h2>Site access needed</h2>
+        <p>
+          The extension is not allowed to read github.com, api.github.com and codeload.github.com,
+          so the <em>Lines of code</em> panel cannot appear. In Firefox this permission can be
+          declined at install or turned off later in the add-on settings.
+        </p>
+        <button type="button" id="grant">Allow access to GitHub</button>
+        <p id="access-status" class="muted" role="status"></p>
+      </section>
+
       <section>
         <h2>GitHub token</h2>
         <p>
@@ -19,7 +30,7 @@
           <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a>
           with <em>Repository permissions → Contents: Read-only</em> for the repositories you want to count.
         </p>
-        <p class="muted">The token is stored only on this computer (chrome.storage.local) and sent only to api.github.com.</p>
+        <p class="muted">The token is stored only on this computer (extension local storage) and sent only to api.github.com.</p>
 
         <form id="token-form">
           <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" />

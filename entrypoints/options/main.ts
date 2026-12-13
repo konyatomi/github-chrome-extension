@@ -1,5 +1,6 @@
 import { clearCache } from '@/src/lib/cache';
 import { getAuthenticatedLogin } from '@/src/lib/github-api';
+import { hasHostAccess, requestHostAccess } from '@/src/lib/permissions';
 import { clearToken, getToken, setToken } from '@/src/lib/settings';
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
@@ -8,6 +9,20 @@ const form = $<HTMLFormElement>('#token-form');
 const input = $<HTMLInputElement>('#token');
 const tokenStatus = $<HTMLParagraphElement>('#token-status');
 const cacheStatus = $<HTMLParagraphElement>('#cache-status');
+const access = $<HTMLElement>('#access');
+const accessStatus = $<HTMLParagraphElement>('#access-status');
+
+/** Firefox may run the extension without its host permissions: offer to grant them. */
+async function showAccess() {
+  access.hidden = await hasHostAccess();
+}
+
+$('#grant').addEventListener('click', async () => {
+  // permissions.request() needs a user gesture, so it is only called from this click.
+  const granted = await requestHostAccess();
+  accessStatus.textContent = granted ? '' : 'Access was not granted.';
+  if (granted) access.hidden = true;
+});
 
 async function showCurrent() {
   const token = await getToken();
@@ -42,3 +57,4 @@ $('#clear-cache').addEventListener('click', async () => {
 });
 
 void showCurrent();
+void showAccess();
